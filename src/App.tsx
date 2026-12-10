@@ -24,7 +24,6 @@ import {
   Compass,
   Copy,
   Flag,
-  Flame,
   Globe,
   GraduationCap,
   Heart,
@@ -60,8 +59,6 @@ import {
   certifications,
   dcbAnthemContent,
   dcbPillars,
-  diwaliSpecialContent,
-  diwaliSpecialImage,
   educations,
   experiences,
   fourCompanionsPosterImage,
@@ -70,6 +67,7 @@ import {
   leadershipBookMoments,
   leadershipDispatches,
   lifelongCompanions,
+  linkedInLatestUpdate,
   marqueeQuotes,
   navLinks,
   skills,
@@ -311,8 +309,8 @@ function HeroSection({
   onOpenPoster: (imgUrl: string, title: string, subtitle: string) => void;
 }) {
   const [activeLens, setActiveLens] = useState<
-    'diwali' | 'overview' | 'companions' | 'dcb'
-  >('diwali');
+    'linkedin' | 'overview' | 'companions' | 'dcb'
+  >('linkedin');
 
   return (
     <section
@@ -375,11 +373,11 @@ function HeroSection({
             <div className="mt-10 pt-8 border-t border-white/10">
               <div className="flex flex-wrap items-center gap-4">
                 <MagneticButton
-                  href="#diwali"
+                  href="#linkedin"
                   className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gold-400 text-ink-950 text-sm font-semibold hover:bg-gold-300 transition-all shadow-xl shadow-gold-500/20 whitespace-nowrap shrink-0"
                 >
-                  <Flame className="w-4 h-4" />
-                  Diwali Special Message
+                  <Linkedin className="w-4 h-4" />
+                  Latest on LinkedIn
                 </MagneticButton>
 
                 <MagneticButton
@@ -411,7 +409,7 @@ function HeroSection({
             {/* Interactive Lens Switcher */}
             <div className="flex flex-wrap items-center gap-1 p-1.5 rounded-xl glass mb-4 self-start">
               {[
-                { id: 'diwali', label: '01. शुभ दीपावली' },
+                { id: 'linkedin', label: '01. LinkedIn' },
                 { id: 'overview', label: '02. Dual Mission' },
                 { id: 'companions', label: '03. 4 Companions' },
                 { id: 'dcb', label: '04. Books' },
@@ -420,7 +418,7 @@ function HeroSection({
                   key={tab.id}
                   onClick={() =>
                     setActiveLens(
-                      tab.id as 'diwali' | 'overview' | 'companions' | 'dcb'
+                      tab.id as 'linkedin' | 'overview' | 'companions' | 'dcb'
                     )
                   }
                   className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
@@ -447,9 +445,9 @@ function HeroSection({
               className="rounded-3xl border border-gold-400/30 bg-ink-900/90 overflow-hidden shadow-2xl"
             >
               <AnimatePresence mode="wait">
-                {activeLens === 'diwali' && (
+                {activeLens === 'linkedin' && (
                   <motion.div
-                    key="diwali"
+                    key="linkedin"
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
@@ -457,43 +455,43 @@ function HeroSection({
                     className="relative h-full min-h-[460px] flex flex-col justify-end p-7"
                   >
                     <img
-                      src={diwaliSpecialImage}
-                      alt="Shubh Deepavali — Gopal Krishna wishing a Diwali of Light, Learning and Possibility"
+                      src={linkedInLatestUpdate.featuredImage}
+                      alt={linkedInLatestUpdate.featuredImageAlt}
                       referrerPolicy="no-referrer"
                       className="absolute inset-0 w-full h-full object-cover object-top"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/65 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/70 to-transparent" />
 
                     <div className="relative z-10">
                       <p className="text-xs uppercase tracking-[0.2em] text-gold-300">
-                        {diwaliSpecialContent.sanskritShloka}
+                        LinkedIn · {linkedInLatestUpdate.followers}
                       </p>
                       <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">
-                        {diwaliSpecialContent.hindiTitle}
+                        {linkedInLatestUpdate.featuredTitle}
                       </h2>
-                      <p className="text-xs text-gold-200 mt-1">
-                        {diwaliSpecialContent.englishTitle}
+                      <p className="text-xs text-ink-200 mt-1.5">
+                        {linkedInLatestUpdate.featuredSubtitle}
                       </p>
 
                       <div className="mt-5 pt-4 border-t border-white/15 flex items-center justify-between gap-4">
                         <button
                           onClick={() =>
                             onOpenPoster(
-                              diwaliSpecialImage,
-                              diwaliSpecialContent.hindiTitle,
-                              diwaliSpecialContent.englishTitle
+                              linkedInLatestUpdate.featuredImage,
+                              linkedInLatestUpdate.featuredTitle,
+                              linkedInLatestUpdate.featuredSubtitle
                             )
                           }
                           className="text-xs font-semibold text-gold-300 hover:text-gold-200 inline-flex items-center gap-1.5 cursor-pointer"
                         >
                           <Maximize2 className="w-3.5 h-3.5" />
-                          View Full Portrait
+                          View Full Photo
                         </button>
                         <a
-                          href="#diwali"
+                          href="#linkedin"
                           className="text-xs font-semibold text-teal-300 hover:text-teal-200 inline-flex items-center gap-1"
                         >
-                          Read Diwali Message <ArrowRight className="w-3.5 h-3.5" />
+                          Explore LinkedIn Updates <ArrowRight className="w-3.5 h-3.5" />
                         </a>
                       </div>
                     </div>
@@ -740,254 +738,312 @@ function QuoteMarquee() {
   );
 }
 
-function DiwaliSpecialSection({
+function LinkedInUpdatesSection({
   onOpenPoster,
 }: {
   onOpenPoster: (imgUrl: string, title: string, subtitle: string) => void;
 }) {
-  const [litDiyas, setLitDiyas] = useState<Record<string, boolean>>({
-    gyan: true,
-    sankalp: true,
-    vishwas: true,
-    aabhar: true,
-  });
+  const [selectedPostId, setSelectedPostId] = useState<string>(
+    linkedInLatestUpdate.posts[0].id
+  );
+  const [copiedPostId, setCopiedPostId] = useState<string | null>(null);
 
-  const toggleDiya = (id: string) => {
-    setLitDiyas((prev) => ({ ...prev, [id]: !prev[id] }));
+  const activePost =
+    linkedInLatestUpdate.posts.find((p) => p.id === selectedPostId) ||
+    linkedInLatestUpdate.posts[0];
+
+  const handleCopyPost = () => {
+    const fullText = [
+      activePost.title,
+      '',
+      ...activePost.introParagraphs,
+      '',
+      ...activePost.sections.flatMap((s) => [
+        ...(s.heading ? [s.heading] : []),
+        ...s.paragraphs,
+        '',
+      ]),
+      activePost.closingReflection,
+      '',
+      activePost.closingQuestion,
+      '',
+      `Read on LinkedIn: ${activePost.shortUrl}`,
+      'Gopal Krishna · www.gopalkrishna.in',
+    ].join('\n');
+
+    navigator.clipboard?.writeText(fullText);
+    setCopiedPostId(activePost.id);
+    setTimeout(() => setCopiedPostId(null), 2400);
   };
-
-  const lightAllDiyas = () => {
-    setLitDiyas({ gyan: true, sankalp: true, vishwas: true, aabhar: true });
-  };
-
-  const litCount = Object.values(litDiyas).filter(Boolean).length;
 
   return (
-    <section id="diwali" className="relative py-28 lg:py-36 overflow-hidden">
-      {/* Warm golden festive radial ambiance */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(224,171,63,0.18),transparent_42%),radial-gradient(circle_at_80%_75%,rgba(236,199,107,0.14),transparent_42%)] pointer-events-none" />
+    <section id="linkedin" className="relative py-28 lg:py-36 overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(224,171,63,0.14),transparent_42%),radial-gradient(circle_at_82%_75%,rgba(41,195,180,0.12),transparent_42%)] pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6">
-        {/* Header with Sanskrit Shloka */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12"
         >
-          <div className="inline-flex items-center gap-3 text-gold-300 font-serif text-lg sm:text-xl tracking-wide mb-3">
-            <Flame className="w-5 h-5 text-gold-400 fill-gold-400" />
-            <span>{diwaliSpecialContent.sanskritShloka}</span>
-            <Flame className="w-5 h-5 text-gold-400 fill-gold-400" />
+          <div className="max-w-3xl">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">
+              <span>Latest from LinkedIn</span>
+              <span aria-hidden="true">·</span>
+              <span className="text-teal-300">{linkedInLatestUpdate.followers}</span>
+              <span aria-hidden="true">·</span>
+              <span className="text-ink-300">3 Featured Posts</span>
+            </div>
+            <h2
+              className="font-serif text-4xl sm:text-6xl font-bold text-white mt-3 leading-tight"
+              style={{ textWrap: 'balance' }}
+            >
+              Recent Reflections &amp;{' '}
+              <span className="text-gradient-gold">LinkedIn Essays</span>
+            </h2>
           </div>
-          <p className="text-xs uppercase tracking-[0.24em] text-gold-400 font-semibold">
-            {diwaliSpecialContent.shlokaTranslation}
-          </p>
 
-          <h2
-            className="font-serif text-4xl sm:text-6xl font-bold text-gradient-gold mt-5 leading-tight"
-            style={{ textWrap: 'balance' }}
+          <a
+            href={linkedInLatestUpdate.activityUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gold-400 text-ink-950 text-xs sm:text-sm font-semibold hover:bg-gold-300 transition-colors shadow-lg shadow-gold-500/20 whitespace-nowrap shrink-0 self-start lg:self-end"
           >
-            {diwaliSpecialContent.hindiTitle}
-          </h2>
-          <p className="font-serif text-2xl sm:text-3xl text-white mt-2 italic">
-            {diwaliSpecialContent.englishTitle}
-          </p>
+            <Linkedin className="w-4 h-4" />
+            Follow on LinkedIn
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
         </motion.div>
 
-        {/* Main 2-Column Split: Festive Portrait Left + Bilingual Message Right */}
-        <div className="grid lg:grid-cols-12 gap-10 items-stretch">
-          {/* Left Column: Diwali Special Portrait Card */}
-          <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65 }}
-            className="lg:col-span-5"
-          >
-            <TiltCard
-              glowColor="gold"
-              intensity={6}
-              className="rounded-3xl border border-gold-400/45 bg-ink-900 overflow-hidden shadow-2xl shadow-gold-500/10 h-full flex flex-col justify-between"
-            >
-              <div
-                onClick={() =>
-                  onOpenPoster(
-                    diwaliSpecialImage,
-                    diwaliSpecialContent.hindiTitle,
-                    diwaliSpecialContent.englishTitle
-                  )
-                }
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    onOpenPoster(
-                      diwaliSpecialImage,
-                      diwaliSpecialContent.hindiTitle,
-                      diwaliSpecialContent.englishTitle
-                    );
-                  }
-                }}
-                className="relative group cursor-pointer h-full flex flex-col justify-between"
+        {/* 3-Post Visual Selector Grid */}
+        <div className="grid md:grid-cols-3 gap-5 mb-12">
+          {linkedInLatestUpdate.posts.map((post) => {
+            const isSelected = post.id === activePost.id;
+            return (
+              <button
+                key={post.id}
+                type="button"
+                onClick={() => setSelectedPostId(post.id)}
+                className={`group text-left p-4 rounded-2xl border transition-all duration-200 flex items-center gap-4 cursor-pointer ${
+                  isSelected
+                    ? 'border-gold-400/70 bg-gradient-to-br from-ink-900 via-ink-900 to-gold-950/40 shadow-xl shadow-gold-500/10'
+                    : 'border-white/10 bg-white/[0.025] hover:border-white/25 hover:bg-white/[0.04]'
+                }`}
               >
-                <div className="relative overflow-hidden">
+                <div className="w-20 h-24 rounded-xl overflow-hidden border border-white/10 bg-ink-950 shrink-0">
                   <img
-                    src={diwaliSpecialImage}
-                    alt="शुभ दीपावली — Happy Diwali message from Gopal Krishna with The DCB Success Formula and The TCB Framework"
+                    src={post.image}
+                    alt={post.shortTitle}
                     referrerPolicy="no-referrer"
-                    className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                   />
-                  <div className="absolute top-4 right-4 px-3.5 py-2 rounded-xl glass-dark text-xs font-semibold text-white inline-flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity">
-                    <Maximize2 className="w-3.5 h-3.5 text-gold-400" />
-                    Expand Portrait
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2 text-xs text-ink-400">
+                    <span className="font-mono font-bold text-gold-400 tabular-nums">
+                      {post.index}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="tabular-nums">{post.date}</span>
+                  </div>
+                  <h3
+                    className={`font-serif text-base sm:text-lg font-bold mt-1 leading-snug line-clamp-2 ${
+                      isSelected ? 'text-gold-300' : 'text-white group-hover:text-gold-200'
+                    }`}
+                  >
+                    {post.shortTitle}
+                  </h3>
+                  <div className="text-xs text-ink-400 mt-1.5 truncate">
+                    {post.kicker}
                   </div>
                 </div>
-
-                <div className="p-6 bg-gradient-to-r from-ink-950 via-gold-950/40 to-ink-950 border-t border-gold-400/25 flex items-center justify-between gap-4">
-                  <div>
-                    <div className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-300">
-                      {diwaliSpecialContent.authorSignoff}
-                    </div>
-                    <div className="text-xs text-ink-300 mt-1">
-                      {diwaliSpecialContent.authorRoles}
-                    </div>
-                  </div>
-                  <Flame className="w-5 h-5 text-gold-400 fill-gold-400 shrink-0" />
-                </div>
-              </div>
-            </TiltCard>
-          </motion.div>
-
-          {/* Right Column: Complete Hindi & English Diwali Message */}
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65 }}
-            className="lg:col-span-7 flex flex-col justify-between space-y-6"
-          >
-            {/* Hindi Blessing Card */}
-            <div className="p-7 sm:p-8 rounded-3xl border border-gold-400/35 bg-gradient-to-br from-ink-900 via-ink-900/95 to-gold-950/35 shadow-xl space-y-4">
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">
-                  शुभ दीपावली · Festive Reflections
-                </span>
-                <span className="text-xs text-gold-400 font-serif">
-                  {diwaliSpecialContent.sanskritShloka}
-                </span>
-              </div>
-
-              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-gold-300 leading-snug">
-                {diwaliSpecialContent.hindiGreeting}
-              </h3>
-
-              <p className="text-base sm:text-lg text-ink-100 leading-relaxed">
-                {diwaliSpecialContent.hindiMessage}
-              </p>
-            </div>
-
-            {/* English Reflection & DCB/TCB Connection */}
-            <div className="p-7 sm:p-8 rounded-3xl glass space-y-4">
-              {diwaliSpecialContent.englishParagraphs.map((para, idx) => (
-                <p key={idx} className="text-base text-ink-100 leading-relaxed">
-                  {para}
-                </p>
-              ))}
-            </div>
-
-            {/* Sankalp / Pledge Banner */}
-            <div className="p-7 sm:p-8 rounded-3xl border border-gold-400/40 bg-gradient-to-r from-gold-950/40 via-ink-900 to-teal-950/30 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-              <div className="space-y-1.5">
-                <p className="font-serif text-xl sm:text-2xl font-bold text-gold-300">
-                  {diwaliSpecialContent.hindiPledge}
-                </p>
-                <p className="font-serif text-lg text-white italic">
-                  {diwaliSpecialContent.englishPledge}
-                </p>
-                <p className="text-sm text-ink-200 pt-2">
-                  {diwaliSpecialContent.closingWish}
-                </p>
-              </div>
-
-              <div className="sm:text-right shrink-0 border-t sm:border-t-0 sm:border-l border-white/10 pt-4 sm:pt-0 sm:pl-6">
-                <div className="font-serif text-lg font-bold text-white">
-                  {diwaliSpecialContent.authorSignoff}
-                </div>
-                <div className="text-xs text-gold-300 mt-1">
-                  {diwaliSpecialContent.authorRoles}
-                </div>
-              </div>
-            </div>
-          </motion.div>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Interactive 4 Diyas of Learning & Purpose */}
-        <div className="mt-12 p-7 sm:p-8 rounded-3xl border border-gold-500/25 bg-white/[0.02]">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">
-                Interactive Sankalp · ज्ञान और कर्म के चार दीप
-              </p>
-              <h3 className="font-serif text-xl sm:text-2xl font-bold text-white mt-1">
-                Light the Four Lamps of Learning &amp; Purpose ({litCount} / 4 Lit)
-              </h3>
-            </div>
-            {litCount < 4 && (
-              <button
-                type="button"
-                onClick={lightAllDiyas}
-                className="px-4 py-2 rounded-xl bg-gold-400 text-ink-950 text-xs font-semibold hover:bg-gold-300 transition-colors self-start sm:self-auto cursor-pointer"
+        {/* Active LinkedIn Post Full Reader & Poster Showcase */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activePost.id}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={{ duration: 0.25 }}
+            className="grid lg:grid-cols-12 gap-10 items-start"
+          >
+            {/* Left Column: Full Uncropped Illustrated LinkedIn Poster */}
+            <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
+              <TiltCard
+                glowColor="gold"
+                intensity={5}
+                className="rounded-3xl border border-gold-400/40 bg-ink-900 overflow-hidden shadow-2xl shadow-gold-500/10"
               >
-                Illuminate All 4 Lamps
-              </button>
-            )}
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {diwaliSpecialContent.diyas.map((diya) => {
-              const isLit = litDiyas[diya.id];
-              return (
-                <button
-                  key={diya.id}
-                  type="button"
-                  onClick={() => toggleDiya(diya.id)}
-                  className={`text-left p-5 rounded-2xl border transition-all duration-300 cursor-pointer ${
-                    isLit
-                      ? 'border-gold-400/60 bg-gradient-to-b from-gold-400/15 via-ink-900 to-ink-900 shadow-lg shadow-gold-500/10'
-                      : 'border-white/10 bg-ink-950/60 opacity-65 hover:opacity-100'
-                  }`}
+                <div
+                  onClick={() =>
+                    onOpenPoster(
+                      activePost.image,
+                      activePost.title,
+                      `${activePost.date} · ${activePost.kicker}`
+                    )
+                  }
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onOpenPoster(
+                        activePost.image,
+                        activePost.title,
+                        `${activePost.date} · ${activePost.kicker}`
+                      );
+                    }
+                  }}
+                  className="relative group cursor-pointer"
                 >
-                  <div className="flex items-center justify-between mb-3">
-                    <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
-                        isLit
-                          ? 'bg-gold-400 text-ink-950 shadow-md shadow-gold-400/40'
-                          : 'bg-white/5 text-ink-400'
+                  <img
+                    src={activePost.image}
+                    alt={activePost.imageAlt}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                  <div className="absolute top-4 right-4 px-3.5 py-2 rounded-xl glass-dark text-xs font-semibold text-white inline-flex items-center gap-1.5 opacity-95 group-hover:opacity-100 transition-opacity">
+                    <Maximize2 className="w-3.5 h-3.5 text-gold-400" />
+                    Expand Poster
+                  </div>
+                </div>
+
+                <div className="p-5 bg-ink-950/95 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={handleCopyPost}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-200 hover:text-gold-300 transition-colors cursor-pointer"
+                  >
+                    {copiedPostId === activePost.id ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-teal-400" />
+                        Post &amp; Link Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5 text-gold-400" />
+                        Copy Post Text
+                      </>
+                    )}
+                  </button>
+
+                  <a
+                    href={activePost.shortUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-300 hover:text-gold-200 transition-colors"
+                  >
+                    <Linkedin className="w-3.5 h-3.5" />
+                    Open Original Post
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </TiltCard>
+            </div>
+
+            {/* Right Column: Complete Verbatim LinkedIn Essay */}
+            <div className="lg:col-span-7 p-7 sm:p-10 rounded-3xl border border-white/10 bg-white/[0.025] space-y-7">
+              <div className="space-y-3 pb-6 border-b border-white/10">
+                <div className="flex flex-wrap items-center gap-2.5 text-xs text-ink-400">
+                  <span className="font-mono font-bold text-gold-400 tabular-nums">
+                    Post {activePost.index}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span className="text-ink-200 tabular-nums">{activePost.date}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="text-teal-300">{activePost.kicker}</span>
+                </div>
+
+                <h3
+                  className="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight"
+                  style={{ textWrap: 'balance' }}
+                >
+                  {activePost.title}
+                </h3>
+
+                <div className="space-y-3 pt-2">
+                  {activePost.introParagraphs.map((para, idx) => (
+                    <p
+                      key={idx}
+                      className={`leading-relaxed ${
+                        idx === 0
+                          ? 'font-serif text-lg sm:text-xl text-gold-200 italic'
+                          : 'text-base text-ink-200'
                       }`}
                     >
-                      <Flame className={`w-5 h-5 ${isLit ? 'fill-current' : ''}`} />
-                    </div>
-                    <span className="text-xs font-semibold text-gold-300">
-                      {isLit ? 'प्रज्वलित · Lit' : 'Click to Light'}
-                    </span>
+                      {para}
+                    </p>
+                  ))}
+                </div>
+              </div>
+
+              {/* Structured Essay Sections */}
+              <div className="space-y-6">
+                {activePost.sections.map((section, idx) => (
+                  <div
+                    key={section.heading || idx}
+                    className="space-y-2.5 pb-6 border-b border-white/10 last:border-b-0 last:pb-0"
+                  >
+                    {section.heading && (
+                      <h4 className="font-serif text-xl font-bold text-gold-300">
+                        {section.heading}
+                      </h4>
+                    )}
+                    {section.paragraphs.map((para, pIdx) => (
+                      <p
+                        key={pIdx}
+                        className="text-sm sm:text-base text-ink-200 leading-relaxed"
+                      >
+                        {para}
+                      </p>
+                    ))}
+                  </div>
+                ))}
+              </div>
+
+              {/* DCB × TCB Takeaway & Closing Reflection */}
+              <div className="pt-6 border-t border-white/15 space-y-4">
+                <p className="text-sm sm:text-base text-ink-100 leading-relaxed">
+                  {activePost.closingReflection}
+                </p>
+
+                <div className="pt-3">
+                  <p className="font-serif text-lg sm:text-xl text-white italic leading-snug">
+                    “{activePost.closingQuestion}”
+                  </p>
+                </div>
+
+                <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-ink-400">
+                    {activePost.topics.map((topic, idx) => (
+                      <React.Fragment key={topic}>
+                        {idx > 0 && <span aria-hidden="true">·</span>}
+                        <span>{topic}</span>
+                      </React.Fragment>
+                    ))}
                   </div>
 
-                  <div className="font-serif text-lg font-bold text-white">
-                    {diya.hindi}
-                  </div>
-                  <div className="text-xs font-semibold text-gold-300 mt-0.5">
-                    {diya.english}
-                  </div>
-                  <p className="text-xs text-ink-300 mt-2 leading-relaxed">
-                    {diya.caption}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+                  <a
+                    href={activePost.shortUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-gold-300 hover:text-gold-200 whitespace-nowrap shrink-0"
+                  >
+                    Join Discussion on LinkedIn
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );
@@ -3341,7 +3397,7 @@ export default function App() {
       <main className="relative z-10">
         <HeroSection onSelectBook={setSelectedBook} onOpenPoster={openPoster} />
         <QuoteMarquee />
-        <DiwaliSpecialSection onOpenPoster={openPoster} />
+        <LinkedInUpdatesSection onOpenPoster={openPoster} />
         <AnthemSection />
         <AboutSection />
         <BooksSection onSelectBook={setSelectedBook} />

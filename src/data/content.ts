@@ -121,7 +121,7 @@ export interface AnthemStanza {
 }
 
 export const navLinks: NavLink[] = [
-  { label: 'Diwali', href: '#diwali' },
+  { label: 'LinkedIn', href: '#linkedin' },
   { label: 'Anthem', href: '#anthem' },
   { label: 'Books', href: '#books' },
   { label: 'Companions', href: '#companions' },
@@ -132,58 +132,187 @@ export const portraitImage = '/images/19972f2d-f13f-4958-91d5-ea5027d907d9.jpeg'
 export const booksHoldingImage = '/images/f898e051-99fe-44bd-8fd4-9bdf1522d066.jpeg';
 export const fourCompanionsPosterImage =
   '/assets/aistudio/578fbc2b-3e27-4aac-af50-4163de63fc0b_b0c31b63.jpeg';
-export const diwaliSpecialImage =
-  '/assets/aistudio/a16761e2-16a7-469a-b86a-8bdae8adc3f7_ec490893.jpeg';
 export const dcbCoverExternalUrl =
   'https://books.google.com/books/publisher/content?id=prrwEQAAQBAJ&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE715xvLyBLD2pTB_LcQavAHhrlTq7LyFPKFpIxTPzGzfzbPIETY_c-U6lQszEZPdotGk1KTWq7B-ZXQAWCW4MzRiCXTbdvYmV7gElywlT3SvIhYMC5WYJYFIkB4CRjOKzSsdwM-l';
 export const dcbCoverLocalUrl = '/images/dcb-cover.jpg';
 export const authorAtWorkImage = '/images/19972f2d-f13f-4958-91d5-ea5027d907d9.jpeg';
 
-export const diwaliSpecialContent = {
-  hindiTitle: 'ज्ञान का प्रकाश, विश्वास की शक्ति',
-  englishTitle: 'A Diwali of Light, Learning and Possibility',
-  sanskritShloka: '॥ तमसो मा ज्योतिर्गमय ॥',
-  shlokaTranslation: 'Lead me from darkness to light.',
-  hindiGreeting: 'आपको एवं आपके परिवार को दीपावली की हार्दिक शुभकामनाएँ।',
-  hindiMessage:
-    'दीपावली का प्रकाश हमें अपने भीतर झाँकने, जीवन के प्रति आभार व्यक्त करने और नई आशाओं के साथ आगे बढ़ने की प्रेरणा देता है। आइए, अपने ज्ञान को अच्छे कर्मों में बदलें और अपनी प्रगति से दूसरों के जीवन में भी उजाला लाएँ।',
-  englishParagraphs: [
-    'Diwali is a moment to pause with gratitude, reconnect with those who matter, and renew our commitment to a meaningful life.',
-    'Through The DCB Success Formula, I share the power of Discipline × Consistency × Belief. Through The TCB Framework, I explore how Top-line, Cost-line and Bottom-line work together to support sustainable business growth.',
-    'This Diwali, may these ideas inspire purposeful action, thoughtful choices and the belief that we can keep learning and contributing.',
-  ],
-  hindiPledge: 'एक दीप ज्ञान का। एक संकल्प अच्छे कर्म का।',
-  englishPledge: 'Light a lamp of learning. Take a step with purpose.',
-  closingWish:
-    'Wishing you peace, good health, prosperity and the joy of growing together.',
-  authorSignoff: 'गोपाल कृष्णा | Gopal Krishna',
-  authorRoles: 'Author • Mentor • Coach • Trainer',
-  diyas: [
+export interface LinkedInPostSection {
+  heading?: string;
+  paragraphs: string[];
+}
+
+export interface LinkedInPost {
+  id: string;
+  index: string;
+  date: string;
+  kicker: string;
+  title: string;
+  shortTitle: string;
+  image: string;
+  imageAlt: string;
+  shortUrl: string;
+  leadQuote: string;
+  introParagraphs: string[];
+  sections: LinkedInPostSection[];
+  closingReflection: string;
+  closingQuestion: string;
+  topics: string[];
+}
+
+export const linkedInLatestUpdate = {
+  profileUrl: 'https://www.linkedin.com/in/gopal-krishna-670a4970',
+  activityUrl: 'https://www.linkedin.com/in/gopal-krishna-670a4970/recent-activity/all/',
+  handle: 'Gopal Krishna',
+  roleLine:
+    'Chief & Business Head — Integrated Business RMC, Solutions & Products, and B2B Cement · Adani Cement',
+  followers: '7,156+ Followers',
+  featuredImage: '/assets/linkedin/strong-teams.jpg',
+  featuredImageAlt:
+    'What Strong Teams Remember When Times Are Good — Discipline, Consistency, and Belief poster by Gopal Krishna',
+  featuredTitle: 'What Strong Teams Remember When Times Are Good',
+  featuredSubtitle: 'Dec 9, 2026 · Latest LinkedIn Leadership Essay',
+  featuredExcerpt:
+    'Good times can make us complacent. Complacency can lead to tough times. Tough times can bring out our strength. And strong teams can create good times again.',
+  posts: [
     {
-      id: 'gyan',
-      hindi: 'ज्ञान का दीप',
-      english: 'Lamp of Learning',
-      caption: 'Seek clarity beyond reports and surface assumptions.',
+      id: 'strong-teams',
+      index: '01',
+      date: 'Dec 9, 2026',
+      kicker: 'Team Culture · DCB × TCB',
+      title: 'What Strong Teams Remember When Times Are Good',
+      shortTitle: 'Strong Teams & Good Times',
+      image: '/assets/linkedin/strong-teams.jpg',
+      imageAlt:
+        'Good times can make us complacent. Let us bring discipline to the good days, consistency to the difficult days and belief in each other every day.',
+      shortUrl: 'https://lnkd.in/p/gnq3hRWe',
+      leadQuote:
+        'Let’s bring discipline to the good days, consistency to the difficult days and belief in each other every day.',
+      introParagraphs: [
+        'Good times can make us complacent. Complacency can lead to tough times. Tough times can bring out our strength. And strong teams can create good times again.',
+        'We have all seen this cycle. How we respond to it is our choice. For me, one of the most revealing moments in leadership is the morning after a team achieves its target. Once the congratulations are over, what still gets our attention?',
+      ],
+      sections: [
+        {
+          heading: 'Discipline on the good days',
+          paragraphs: [
+            'Imagine closing the month with record dispatches. The team has earned its celebration. In the next morning’s review, someone mentions that a long-standing customer has started placing smaller orders. It is easy to move on. After all, the overall numbers look healthy.',
+            'Discipline is making that call while the order book is still full. Perhaps the customer’s project has slowed. Perhaps our last three deliveries arrived later than promised. Those explanations call for different decisions, and a conversation can tell us which one to make.',
+            'This is where The TCB Framework helps me look more closely at success. The top line tells us what we sold. The cost line invites us to ask what it took to deliver, including the extra trips we arranged at the last minute. The bottom line shows how much of that growth translated into profit. Reading all three together gives us a better question for the next review. What made this month’s performance repeatable, and what needs fixing?',
+          ],
+        },
+        {
+          heading: 'Consistency on the difficult days',
+          paragraphs: [
+            'When orders slow down, a team can spend the whole morning explaining the market. A more productive morning begins with something within reach. Call the customer whose complaint is still open. Agree on the next delivery time with the plant. Call back when promised, even if the issue is still being resolved.',
+            'A customer can see that consistency long before it appears in our monthly numbers.',
+          ],
+        },
+        {
+          heading: 'Belief in each other every day',
+          paragraphs: [
+            'The image of one teammate reaching back for another captures what belief looks like to me. At work, that outstretched hand might be a senior colleague saying to a young team member, “You know this customer best. Lead the conversation. I’ll be there with you.” The customer gets the benefit of both people’s experience. The younger colleague gains the confidence to handle the next call.',
+          ],
+        },
+      ],
+      closingReflection:
+        'In The DCB Success Formula, I express this as Success = Discipline × Consistency × Belief. My message to every team, including my own, is simple. Let’s bring discipline to the good days, consistency to the difficult days and belief in each other every day.',
+      closingQuestion:
+        'What is one habit that helped your team through a difficult period and deserves a place in your best months too?',
+      topics: ['Leadership', 'Strong Teams', 'The DCB Success Formula', 'The TCB Framework'],
     },
     {
-      id: 'sankalp',
-      hindi: 'संकल्प का दीप',
-      english: 'Lamp of Discipline',
-      caption: 'Turn knowledge into consistent, purposeful daily action.',
+      id: 'audit-your-circle',
+      index: '02',
+      date: 'Dec 8, 2026',
+      kicker: 'Mentorship · Relationships',
+      title: 'Who Is in Your Circle? And Whose Circle Are You Strengthening?',
+      shortTitle: 'Who Is in Your Circle?',
+      image: '/assets/linkedin/audit-your-circle.jpg',
+      imageAlt:
+        'Who is in your circle? The mentor, The peer, The truth-teller, The student — Whose circle are you strengthening?',
+      shortUrl: 'https://lnkd.in/p/gwMqAd3P',
+      leadQuote:
+        'Sometimes the first person to shape your thinking is simply the one beside you on the way to school.',
+      introParagraphs: [
+        'When I think of a mentor, I picture cycling to school with my father in Kabela, Bihar. He was a teacher and a farmer. Long before I had the words for discipline and consistency, I could see both in the way he lived. Sometimes the first person to shape your thinking is simply the one beside you on the way to school.',
+        'Article “Audit Your Circle” made me think about four relationships that matter at every stage of a career.',
+      ],
+      sections: [
+        {
+          heading: 'The mentor',
+          paragraphs: [
+            'The mentor sees a responsibility you are ready to carry while you are still counting the reasons to hesitate. Sometimes a mentor gives you confidence simply by handing you the work and trusting you to do it.',
+          ],
+        },
+        {
+          heading: 'The peer',
+          paragraphs: [
+            'The peer is the colleague you can call after a difficult month and ask, “What worked for you?” The measure of that relationship is how freely you share your own learning when the roles reverse.',
+          ],
+        },
+        {
+          heading: 'The truth-teller',
+          paragraphs: [
+            'The truth-teller is the person willing to say, “We won the order, but the extra freight will use up our margin.” As a leader, how I respond in that moment helps decide whether that colleague will speak up next time.',
+          ],
+        },
+        {
+          heading: 'The student',
+          paragraphs: [
+            'The student may be the newest person on the team, asking a question everyone else stopped asking years ago. When I struggle to explain why we follow a particular process, we both have something to learn.',
+          ],
+        },
+      ],
+      closingReflection:
+        'In The DCB Success Formula, I write Success = Discipline × Consistency × Belief. People make that formula personal. My father gave me an example of discipline. A peer who checks in after a difficult week helps me stay consistent. And sometimes belief begins with someone else trusting me before I trust myself. In The TCB Framework, I look at decisions through the Top-line, Cost-line and Bottom-line. Think of that freight conversation. Sales sees the revenue, operations sees the delivery cost, and a young colleague asks whether a nearer plant could serve the customer. The quality of the decision depends on whether all three get heard.',
+      closingQuestion: 'Who is in your circle — and whose circle are you strengthening today?',
+      topics: ['Leadership', 'Mentorship', 'The DCB Success Formula', 'The TCB Framework'],
     },
     {
-      id: 'vishwas',
-      hindi: 'विश्वास का दीप',
-      english: 'Lamp of Belief',
-      caption: 'Hold steady conviction that uplifts teams and communities.',
+      id: 'frame-your-vision',
+      index: '03',
+      date: 'Dec 4, 2026',
+      kicker: 'Frontline Innovation · RMC Operations',
+      title: 'Frame Your Own Vision. Invest, Innovate and Grow.',
+      shortTitle: 'Frame Your Own Vision',
+      image: '/assets/linkedin/frame-your-vision.jpg',
+      imageAlt:
+        'Frame Your Own Vision — Invest, Innovate and Grow. Idea to Innovation to Impact. Turn ideas into lasting strengths.',
+      shortUrl: 'https://lnkd.in/p/gE2qWrMn',
+      leadQuote:
+        '“Yesterday, I spent two hours waiting at the site. Would one more truck have helped us?”',
+      introParagraphs: [
+        '“Yesterday, I spent two hours waiting at the site. Would one more truck have helped us?”',
+        'Imagine a transit mixer driver asking that question at a ready-mix concrete plant. The team is discussing fleet expansion. His question gives them a reason to look at yesterday’s deliveries first.',
+      ],
+      sections: [
+        {
+          heading: 'Frame your own vision',
+          paragraphs: [
+            'Frame your own vision by asking, What do we want to improve, and for whom? Here, the goal is clear. Deliver more concrete with the existing fleet and arrive when the customer is ready to pour.',
+          ],
+        },
+        {
+          heading: 'Idea → Innovation → Impact',
+          paragraphs: [
+            'The first investment is an hour of listening. The dispatcher, driver and site engineer could agree on an unloading window for each trip and track waiting times for a week. That is how an idea becomes an innovation. Its impact shows up in two places. Did the mixer complete another trip? Did the customer’s crew spend less time waiting?',
+          ],
+        },
+        {
+          heading: 'Turning one idea into a team strength',
+          paragraphs: [
+            'My two books connect here. The DCB Success Formula brings Discipline to the trial, Consistency to the follow-through and Belief to a team testing its idea. The TCB Framework asks whether better service earns repeat orders, lowers cost per cubic metre and improves profit.',
+            'When the night shift can repeat the improvement, one driver’s idea has become a team strength.',
+          ],
+        },
+      ],
+      closingReflection:
+        'Before you approve the next truck, ask the driver where the last two hours went.',
+      closingQuestion: 'What has someone on your front line helped you see differently?',
+      topics: ['Leadership', 'Innovation', 'DCB Success Formula', 'TCB Framework'],
     },
-    {
-      id: 'aabhar',
-      hindi: 'आभार का दीप',
-      english: 'Lamp of Gratitude',
-      caption: 'Share credit with every person who helped light the way.',
-    },
-  ],
+  ] as LinkedInPost[],
 };
 
 export const authorInfo = {
@@ -811,10 +940,9 @@ export const skills: string[] = [
 
 export const marqueeQuotes: string[] = [
   'हर दिन थोड़ा सीख रे मन, हर दिन थोड़ा जीत — अपने सच्चे कर्मों से तू, लिख दे अपना गीत।',
-  '॥ तमसो मा ज्योतिर्गमय ॥ — Lead me from darkness to light.',
-  'एक दीप ज्ञान का। एक संकल्प अच्छे कर्म का। — Light a lamp of learning. Take a step with purpose.',
   'Discipline creates the room where confidence grows.',
   'Consistency turns ordinary effort into uncommon results.',
+  'Top-line · Cost-line · Bottom-line — sustainable business growth in harmony.',
   'Curiosity · Courage · Perseverance · Gratitude with Humility.',
 ];
 
