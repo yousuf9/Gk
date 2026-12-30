@@ -167,17 +167,83 @@ export const linkedInLatestUpdate = {
   roleLine:
     'Chief & Business Head — Integrated Business RMC, Solutions & Products, and B2B Cement · Adani Cement',
   followers: '7,156+ Followers',
-  featuredImage: '/assets/linkedin/strong-teams.jpg',
+  featuredImage: '/assets/linkedin/year-2026-gratitude.jpg',
   featuredImageAlt:
-    'What Strong Teams Remember When Times Are Good — Discipline, Consistency, and Belief poster by Gopal Krishna',
-  featuredTitle: 'What Strong Teams Remember When Times Are Good',
-  featuredSubtitle: 'Dec 9, 2026 · Latest LinkedIn Leadership Essay',
+    'Thank You, 2026. Welcome, 2027 — A year of responsibility, resilience and shared achievements by Gopal Krishna',
+  featuredTitle: '2026: A Year of Responsibility, Resilience, Results and Gratitude',
+  featuredSubtitle: 'Dec 30, 2026 · Latest LinkedIn Year-End Reflection',
   featuredExcerpt:
-    'Good times can make us complacent. Complacency can lead to tough times. Tough times can bring out our strength. And strong teams can create good times again.',
+    'Let actions speak. Stay calm. Take each step towards a sustainable business and a stronger team. Put the team and the business above self.',
   posts: [
     {
-      id: 'strong-teams',
+      id: 'year-2026-gratitude',
       index: '01',
+      date: 'Dec 30, 2026',
+      kicker: 'Year in Review · Gratitude',
+      title: '2026: A Year of Responsibility, Resilience, Results and Gratitude',
+      shortTitle: 'Thank You, 2026. Welcome, 2027.',
+      image: '/assets/linkedin/year-2026-gratitude.jpg',
+      imageAlt:
+        'Thank You, 2026. Welcome, 2027 — A year of responsibility, resilience and shared achievements. Featuring The DCB Success Formula and The TCB Framework by Gopal Krishna.',
+      shortUrl: 'https://lnkd.in/p/dh83xq5i',
+      leadQuote:
+        'Let actions speak. Stay calm. Take each step towards a sustainable business and a stronger team. Put the team and the business above self.',
+      introParagraphs: [
+        'As 2026 draws to a close, I look back with a grateful heart. By God’s grace, my parents’ blessings and the support of so many people, this has been one of the most meaningful years of my personal and professional journey.',
+        'This year, alongside my responsibility as Chief / Business Head of Adani Concrete (ACC), I was entrusted with B2B Cement and Solutions & Products of Adani Cement (ACC & Ambuja).',
+      ],
+      sections: [
+        {
+          heading: 'Turnaround & Guiding Principle',
+          paragraphs: [
+            'The circumstances were challenging: performance needed improvement, markets were demanding, and operational and internal constraints required patient attention. Together, we worked through these challenges and delivered a turnaround across the businesses.',
+            'My guiding principle remained simple: Let actions speak. Stay calm. Take each step towards a sustainable business and a stronger team. Put the team and the business above self.',
+            'A particularly proud moment was our team’s contribution to the Golden World Record concrete pour at the Andhra Pradesh Assembly project with L&T, a shared achievement reflecting planning, coordination and commitment on the ground.',
+          ],
+        },
+        {
+          heading: 'Two Books & Grounded Roots',
+          paragraphs: [
+            '2026 also brought a deeply personal milestone: launching my two books, The DCB Success Formula and The TCB Framework. They reflect lessons I continue to practise: Discipline, Consistency and Belief in pursuing our goals, and ownership of the Top-line, Cost-line and Bottom-line in building sustainable performance.',
+            'From my roots in Kabela, Bihar, to the responsibilities I carry today, my parents’ values continue to keep me grounded.',
+          ],
+        },
+        {
+          heading: 'Beliefs Strengthened This Year',
+          paragraphs: [
+            '• Make steady progress while continuing to improve.',
+            '• Accept reality, learn from setbacks and move forward without bitterness.',
+            '• Stay kind, even when circumstances are difficult.',
+            '• Listen openly, communicate clearly and resolve misunderstandings early.',
+            '• Build confidence within, while remaining humble enough to learn.',
+            '• Measure success through business strength, team growth and the trust we earn.',
+          ],
+        },
+        {
+          heading: 'Gratitude & Welcome 2027',
+          paragraphs: [
+            'Every achievement carries the contribution of many people. My heartfelt thanks to our leadership for their trust; my teams for their ownership; our customers, business partners and colleagues for their support; and my mentors, friends and readers for their encouragement.',
+            'To my parents, my wife Rajni, and my children Preksha and Parikshit, thank you for your love, patience and strength. Above all, I thank God for the blessings and opportunities to contribute.',
+            'As we welcome 2027, I pray for good health, happiness, peace and prosperity for everyone. May we have the wisdom to make better choices, the courage to accept responsibility and the humility to keep growing together.',
+          ],
+        },
+      ],
+      closingReflection:
+        'The commitment continues: let actions speak, let the team grow, and let success create lasting value.',
+      closingQuestion: 'Happy New Year 2027 to you and your families! 🙏✨',
+      topics: [
+        'Gratitude',
+        'Leadership',
+        'Teamwork',
+        'SustainableGrowth',
+        'DCBSuccessFormula',
+        'TCBFramework',
+        'HappyNewYear2027',
+      ],
+    },
+    {
+      id: 'strong-teams',
+      index: '02',
       date: 'Dec 9, 2026',
       kicker: 'Team Culture · DCB × TCB',
       title: 'What Strong Teams Remember When Times Are Good',
@@ -223,7 +289,7 @@ export const linkedInLatestUpdate = {
     },
     {
       id: 'audit-your-circle',
-      index: '02',
+      index: '03',
       date: 'Dec 8, 2026',
       kicker: 'Mentorship · Relationships',
       title: 'Who Is in Your Circle? And Whose Circle Are You Strengthening?',
@@ -271,7 +337,7 @@ export const linkedInLatestUpdate = {
     },
     {
       id: 'frame-your-vision',
-      index: '03',
+      index: '04',
       date: 'Dec 4, 2026',
       kicker: 'Frontline Innovation · RMC Operations',
       title: 'Frame Your Own Vision. Invest, Innovate and Grow.',

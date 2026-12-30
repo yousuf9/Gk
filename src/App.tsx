@@ -794,7 +794,9 @@ function LinkedInUpdatesSection({
               <span aria-hidden="true">·</span>
               <span className="text-teal-300">{linkedInLatestUpdate.followers}</span>
               <span aria-hidden="true">·</span>
-              <span className="text-ink-300">3 Featured Posts</span>
+              <span className="text-ink-300">
+                {linkedInLatestUpdate.posts.length} Featured Posts
+              </span>
             </div>
             <h2
               className="font-serif text-4xl sm:text-6xl font-bold text-white mt-3 leading-tight"
@@ -817,8 +819,8 @@ function LinkedInUpdatesSection({
           </a>
         </motion.div>
 
-        {/* 3-Post Visual Selector Grid */}
-        <div className="grid md:grid-cols-3 gap-5 mb-12">
+        {/* Featured Posts Visual Selector Grid */}
+        <div className="grid sm:grid-cols-2 gap-4 mb-12">
           {linkedInLatestUpdate.posts.map((post) => {
             const isSelected = post.id === activePost.id;
             return (
